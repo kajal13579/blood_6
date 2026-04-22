@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blood Donation App</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #ff4b2b, #ff416c);
+    margin: 0;
+    padding: 0;
+}
+.container {
+    max-width: 600px;
+    margin: 40px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+h1 {
+    text-align: center;
+    color: #ff416c;
+}
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+button {
+    width: 100%;
+    padding: 12px;
+    background: #ff416c;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+button:hover {
+    background: #ff4b2b;
+}
+.card {
+    background: #f9f9f9;
+    padding: 10px;
+    margin-top: 10px;
+    border-left: 5px solid #ff416c;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Blood Donation App</h1>
+
+    <input type="text" id="name" placeholder="Full Name">
+    <input type="text" id="address" placeholder="Address">
+    <input type="text" id="phone" placeholder="Phone Number">
+
+    <select id="blood">
+        <option value="">Select Blood Group</option>
+        <option>A+</option><option>A-</option>
+        <option>B+</option><option>B-</option>
+        <option>O+</option><option>O-</option>
+        <option>AB+</option><option>AB-</option>
+    </select>
+
+    <textarea id="history" placeholder="Medical History"></textarea>
+
+    <button onclick="addDonor()">Register Donor</button>
+
+    <h2>Registered Donors</h2>
+    <div id="list"></div>
+</div>
+
+<script>
+function addDonor() {
+    let name = document.getElementById("name").value;
+    let address = document.getElementById("address").value;
+    let phone = document.getElementById("phone").value;
+    let blood = document.getElementById("blood").value;
+    let history = document.getElementById("history").value;
+
+    if(name === "" || phone === "" || blood === "") {
+        alert("Please fill required fields!");
+        return;
+    }
+
+    let donor = {
+        name, address, phone, blood, history
+    };
+
+    let donors = JSON.parse(localStorage.getItem("donors")) || [];
+    donors.push(donor);
+    localStorage.setItem("donors", JSON.stringify(donors));
+
+    displayDonors();
+    document.querySelectorAll("input, textarea").forEach(i => i.value = "");
+}
+
+function displayDonors() {
+    let donors = JSON.parse(localStorage.getItem("donors")) || [];
+    let list = document.getElementById("list");
+    list.innerHTML = "";
+
+    donors.forEach(d => {
+        let div = document.createElement("div");
+        div.className = "card";
+        div.innerHTML = `
+            <strong>${d.name}</strong><br>
+            📍 ${d.address}<br>
+            📞 ${d.phone}<br>
+            🩸 ${d.blood}<br>
+            🏥 ${d.history}
+        `;
+        list.appendChild(div);
+    });
+}
+
+window.onload = displayDonors;
+</script>
+
+</body>
+</html>
